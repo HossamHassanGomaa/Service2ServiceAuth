@@ -1,0 +1,10 @@
+import hashlib
+
+def get_fingerprint(path):
+    with open(path, "rb") as f:
+        data = f.read()
+
+    sha256 = hashlib.sha256(data).hexdigest().upper()
+    return ":".join(sha256[i:i+2] for i in range(0, len(sha256), 2))
+
+print(get_fingerprint("service_a_public.pem"))
